@@ -1,0 +1,331 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff5fa2,#d16bff,#ffb6d9,#c78cff);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+overflow:hidden;
+padding:20px;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:380px;
+max-width:100%;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+color:white;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.photo{
+width:200px;
+height:200px;
+margin:auto;
+border-radius:50%;
+overflow:hidden;
+border:5px solid white;
+box-shadow:0 0 20px white;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+h1{
+margin-top:20px;
+font-size:38px;
+}
+
+.subtitle{
+margin-top:15px;
+font-size:18px;
+line-height:28px;
+}
+
+.gift{
+font-size:80px;
+margin-top:25px;
+cursor:pointer;
+transition:.3s;
+}
+
+.gift:hover{
+transform:scale(1.1);
+}
+
+#message{
+display:none;
+margin-top:20px;
+font-size:20px;
+white-space:pre-line;
+}
+
+@media(max-width:600px){
+
+.card{
+padding:20px;
+}
+
+.photo{
+width:150px;
+height:150px;
+}
+
+h1{
+font-size:28px;
+}
+
+.subtitle{
+font-size:16px;
+}
+
+.gift{
+font-size:60px;
+}
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+
+
+/* ================= HEARTS ================= */
+
+.heart{
+position:fixed;
+bottom:-50px;
+font-size:25px;
+pointer-events:none;
+animation:heartFly 8s linear forwards;
+z-index:1;
+}
+
+@keyframes heartFly{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* ================= STARS ================= */
+
+.star{
+
+position:fixed;
+
+width:3px;
+
+height:3px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:0 0 10px white;
+
+animation:twinkle 2s infinite;
+
+z-index:0;
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+opacity:.3;
+transform:scale(1);
+}
+
+50%{
+opacity:1;
+transform:scale(2);
+}
+
+}
+
+
+
+/* ================= BALLOONS ================= */
+
+.balloon{
+position:fixed;
+bottom:-120px;
+width:60px;
+height:75px;
+border-radius:50%;
+animation:balloonFly 15s linear infinite;
+opacity:.9;
+z-index:0;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:55px;
+background:white;
+left:29px;
+top:75px;
+}
+
+@keyframes balloonFly{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-130vh);
+}
+
+}
+
+/* ================= PETALS ================= */
+
+.petal{
+
+position:fixed;
+
+top:-50px;
+
+font-size:24px;
+
+pointer-events:none;
+
+animation:petalFall 10s linear forwards;
+
+z-index:1;
+
+}
+
+@keyframes petalFall{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+/* ================= PHOTO GLOW ================= */
+
+.photo{
+
+animation:photoGlow 2s infinite alternate;
+
+}
+
+@keyframes photoGlow{
+
+from{
+box-shadow:0 0 15px white;
+}
+
+to{
+box-shadow:0 0 35px hotpink;
+}
+
+}
+
+/* ================= CARD HOVER ================= */
+
+.card{
+transition:0.5s;
+transform-style:preserve-3d;
+}
+
+.card:hover{
+transform:rotateY(5deg) rotateX(5deg) scale(1.02);
+box-shadow:0 30px 60px rgba(0,0,0,.35);
+}
+
+/* ================= BUTTON ================= */
+
+button{
+box-shadow:0 0 20px rgba(255,255,255,.6);
+}
+
+button:hover{
+box-shadow:0 0 35px white;
+}
+
+/* ================= SPARKLES ================= */
+
+.sparkle{
+position:fixed;
+pointer-events:none;
+font-size:18px;
+animation:spark 1s linear forwards;
+z-index:999;
+}
+
+@keyframes spark{
+
+0%{
+opacity:1;
+transform:scale(1);
+}
+
+100%{
+opacity:0;
+transform:translateY(-30px) scale(2);
+}
+
+}
+
+.footer{
+
+margin-top:25px;
+
+font-size:15px;
+
+opacity:.8;
+
+letter-spacing:1px;
+
+}
